@@ -1,0 +1,29 @@
+{
+    "app_name":  "ZasainAja",
+    "package_name":  "id.zasainaja.customer",
+    "version":  "1.0.0",
+    "version_code":  1,
+    "orientation":  "portrait",
+    "app_icon":  "assets/icon.png",
+    "splash_logo":  "assets/splash.png",
+    "splash_background":  "#FFFFFF",
+    "status_bar_color":  "#FFFFFF",
+    "navigation_bar_color":  "#FFFFFF",
+    "status_bar_dark_icons":  true,
+    "fullscreen":  false,
+    "webview":  {
+                    "javascript":  true,
+                    "dom_storage":  true,
+                    "file_upload":  true,
+                    "camera":  true,
+                    "location":  true,
+                    "zoom":  false
+                },
+    "signing":  {
+                    "enabled":  false,
+                    "keystore":  "signing/release.jks",
+                    "alias":  "zasainaja",
+                    "store_password_env":  "ANDROID_STORE_PASSWORD",
+                    "key_password_env":  "ANDROID_KEY_PASSWORD"
+                }
+}
