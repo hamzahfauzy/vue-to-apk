@@ -191,11 +191,12 @@ if (Test-Path $splashTarget) {
     $splashDrawable = @'
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:drawable="@color/splash_background" />
-    <item
-        android:drawable="@drawable/splash_logo"
-        android:gravity="center"
-        android:width="160dp"
-        android:height="160dp" />
+    <item>
+        <bitmap
+            android:src="@drawable/splash_logo"
+            android:gravity="center"
+            android:filter="true" />
+    </item>
 </layer-list>
 '@
 
@@ -228,13 +229,23 @@ $lightIcons = if ($config.status_bar_dark_icons) {
 
 $styles = @"
 <resources>
+
+    <!-- Theme setelah splash screen -->
     <style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
         <item name="android:fontFamily">sans</item>
         <item name="android:windowLightStatusBar">$lightIcons</item>
         <item name="android:statusBarColor">@color/status_bar_color</item>
         <item name="android:navigationBarColor">@color/navigation_bar_color</item>
-        <item name="android:windowBackground">@drawable/splash_background</item>
+        <item name="android:windowBackground">@android:color/white</item>
     </style>
+
+    <!-- Theme splash screen -->
+    <style name="AppTheme.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/splash_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_logo</item>
+        <item name="postSplashScreenTheme">@style/AppTheme</item>
+    </style>
+
 </resources>
 "@
 
